@@ -24,3 +24,9 @@ The current scaffold has a placeholder React screen and token-gated Spring Boot 
 ## Future directions
 
 The initial capture slice targets ordinary HTML images. Later possibilities include video, other capture sources, package persistence, and a visual board. These are future directions, not implemented features or commitments to a schedule. The app is not designed to bypass DRM, encryption, paywalls, or technical access controls.
+
+## What makes the prototype useful
+
+Collecting an image should require no naming, folder choice or decision about permanent storage. Show feedback immediately, keep browsing uninterrupted and let the user decide after seeing the collection. Judge the prototype against the same task using ordinary browser tabs.
+
+Future options include drag and drop or paste from another browser, source-only references, mixed image and video viewing, selected exports and optional local analysis. Keep ordinary browser credentials separate. These ideas can wait until the image workflow earns repeat use.

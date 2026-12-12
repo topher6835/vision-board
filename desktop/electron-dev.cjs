@@ -4,12 +4,45 @@ const appRoot = require('node:path').resolve(__dirname, '..');
 const environment = { ...process.env };
 delete environment.ELECTRON_RUN_AS_NODE;
 
-const electron = spawn('electron', ['.'], {
-  cwd: appRoot,
-  env: environment,
-  stdio: 'inherit',
-  detached: process.platform === 'darwin'
-});
+let electron;
+let renderer;
+
+async function start() {
+  const { createServer } = await import('vite');
+  renderer = await createServer({
+    server: { host: '127.0.0.1', port: 5173, strictPort: true }
+  });
+  // Only a successful bind by our own server can authorize opening the UI.
+  await renderer.listen();
+  if (firstSignal) {
+    await renderer.close();
+    return;
+  }
+  renderer.printUrls();
+  electron = spawn('electron', ['.'], {
+    cwd: appRoot,
+    env: environment,
+    stdio: 'inherit',
+    detached: process.platform === 'darwin'
+  });
+
+  electron.once('error', (error) => {
+    console.error('Could not start Electron:', error.message);
+    process.exitCode = 1;
+  });
+
+  electron.once('close', (code, signal) => {
+    if (forceExitTimer) clearTimeout(forceExitTimer);
+    process.exitCode = firstSignal ? 0 : (code ?? 1);
+    if (signal && !firstSignal) console.error(`Electron exited after ${signal}.`);
+    renderer.close().catch(reportFailure);
+  });
+}
+
+function reportFailure(error) {
+  console.error(error.message);
+  process.exitCode = 1;
+}
 
 let firstSignal;
 let firstSignalAt;
@@ -20,13 +53,12 @@ function onTerminationSignal(signal) {
   if (!firstSignal) {
     firstSignal = signal;
     firstSignalAt = now;
-    electron.kill(signal);
+    electron?.kill(signal);
     return;
   }
 
-  // Ctrl+C reaches the terminal group and is also relayed by concurrently.
-  // Coalesce that immediate duplicate while keeping a later second signal forceful.
-  if (now - firstSignalAt < 250) return;
+  // Ignore immediate duplicate signals.
+  if (!electron || now - firstSignalAt < 250) return;
 
   // Forward a genuine second signal so the main process can force-stop its backend group.
   electron.kill(signal);
@@ -42,13 +74,7 @@ function onTerminationSignal(signal) {
 process.on('SIGINT', () => onTerminationSignal('SIGINT'));
 process.on('SIGTERM', () => onTerminationSignal('SIGTERM'));
 
-electron.once('error', (error) => {
-  console.error('Could not start Electron:', error.message);
-  process.exitCode = 1;
-});
-
-electron.once('close', (code, signal) => {
-  if (forceExitTimer) clearTimeout(forceExitTimer);
-  process.exitCode = firstSignal ? 0 : (code ?? 1);
-  if (signal && !firstSignal) console.error(`Electron exited after ${signal}.`);
+start().catch(async (error) => {
+  reportFailure(error);
+  if (renderer) await renderer.close().catch(reportFailure);
 });

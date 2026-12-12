@@ -57,3 +57,7 @@ Keep capture metadata/provenance distinct from byte acquisition. Java may initia
 ## Future possibilities (not commitments or implemented)
 
 References-only/offline/hybrid gallery behavior; choice of physical gallery representation and extension; visual Board concepts and format; encrypted/protected storage; additional capture sources after the initial image slice. No permanent gallery catalog is presumed.
+
+## 2026-12-12 — Test the image workflow before recovery
+
+Prove native composition and isolation within M1 before enabling general browsing. Target a usable personal image prototype at M3. An explicitly disposable in-memory collection is permitted for this trial. The recoverable MVP still requires the file-based Quick Session and separate persistent browser profile. Keep video feasibility observational until the core trial. See the [roadmap](MVP.md) for scope.

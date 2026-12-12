@@ -29,3 +29,9 @@ The package format is future work; it is not implemented here.
 ## Future protection
 
 Encrypted/protected packages are only a future possibility. No encryption or secure-deletion guarantee is implemented or promised by this scaffold.
+
+## Prototype and privacy checks
+
+M2–M3 may keep the collection in memory before recovery ships. In that case do not write a session manifest or app-managed media cache, and disclose loss on quit or crash. Chromium can still retain website data. A disposable collection does not promise a trace-free browser.
+
+Use non-sensitive fixtures during development. Keep media, full URLs, credentials and tokens out of diagnostic logs and crash reports. Leave telemetry off. Before personal use, review thumbnail locations, OS previews, clipboard behavior and background page activity. Ensure pending work cannot recreate cleared files. A combined disposable browsing mode remains an open product choice.

@@ -39,3 +39,9 @@ When capture is implemented, browser-specific detection and capture metadata/pro
 - `docs/`: product and implementation constraints.
 
 Production backend bundling, runtime packaging, and installers are not configured or decided. macOS and Windows may eventually have separate build artifacts from the shared codebase. Mutable application data must live outside packaged/read-only resources. Signing, notarization, installer design, and runtime packaging remain future decisions.
+
+## First image prototype
+
+The same Java-owned collection can start in memory and gain file recovery at M4. Keep item identity, provenance and capture status independent of storage. Do not build two storage frameworks. If Java fetches public images, restrict destinations to public HTTP(S) on every redirect, bound time, bytes and decoded dimensions, and validate image content before display. Keep sensitive URLs out of logs. Handle unavailable items without blocking the browser.
+
+Before Java-dependent interactions, surface backend loss and stop affected operations. Apply the all-request authentication and live-server checks before any protected route, even if the collection is still in memory.
