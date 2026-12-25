@@ -46,6 +46,12 @@ Production backend bundling, runtime packaging, and installers are not configure
 
 ## First image prototype
 
-The same Java-owned collection can start in memory and gain file recovery at M4. Keep item identity, provenance and capture status independent of storage. Do not build two storage frameworks. If Java fetches public images, restrict destinations to public HTTP(S) on every redirect, bound time, bytes and decoded dimensions, and validate image content before display. Keep sensitive URLs out of logs. Handle unavailable items without blocking the browser.
+The same Java-owned collection can start in memory and gain file recovery at M6. Keep item identity, provenance and capture status independent of storage. Do not build two storage frameworks. If Java fetches public images, restrict destinations to public HTTP(S) on every redirect, bound time, bytes and decoded dimensions, and validate image content before display. Keep sensitive URLs out of logs. Handle unavailable items without blocking the browser.
 
 Before Java-dependent interactions, surface backend loss and stop affected operations. Apply the all-request authentication and live-server checks before any protected route, even if the collection is still in memory.
+
+## Board and image sources (planned)
+
+Keep image identity and provenance separate from presentation. An image can have an original URL, a source page and available local bytes. A placement refers to an image and records frame position and size plus the visible region within it. Changing the crop must leave source bytes intact. Recovery and portable saves must reproduce the same layout even if the image is loaded from a different copy.
+
+The trusted UI handles direct manipulation. Java owns session state, validation and persistence. Keep local file access behind trusted user actions. Treat saved links and file references as untrusted input and apply the same acquisition checks on reopen. Rendering technology, coordinate representation and package format remain open.

@@ -61,3 +61,9 @@ References-only/offline/hybrid gallery behavior; choice of physical gallery repr
 ## 2026-12-12 — Test the image workflow before recovery
 
 Prove native composition and isolation within M1 before enabling general browsing. Target a usable personal image prototype at M3. An explicitly disposable in-memory collection is permitted for this trial. The recoverable MVP still requires the file-based Quick Session and separate persistent browser profile. Keep video feasibility observational until the core trial. See the [roadmap](MVP.md) for scope.
+
+## 2026-12-24 — Make the interactive board the primary product
+
+This supersedes the earlier gallery-first scope and deferral of the visual board. Browse and Gallery support collecting and selecting images. Board is the main workspace. Frames move and resize independently of non-destructive cropping, panning and zooming within them.
+
+Support original links and local images. Preserve the composition in both link-based saves and portable saves with included image copies. Keep Quick Session recovery separate from explicit saves. The [roadmap](MVP.md) places the interactive prototype before recovery. No rendering library, package format or hybrid mode has been chosen.

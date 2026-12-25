@@ -2,6 +2,8 @@
 
 **M1.1 passed the controlled macOS proof.** Independent diff review found no publication blockers. M1 remains open. Next, scope M1.2 navigation controls and verify HTTP(S) isolation before enabling general browsing.
 
+The [product goal](PRODUCT.md) is now an interactive image board with link-based and offline saves. The [roadmap](MVP.md) puts arrangement and framing at M4–M5, recovery at M6 and portable saves at M7. This planning change leaves the implemented M1.1 scope unchanged.
+
 ## Current evidence
 
 - The trusted Gallery placeholder sits behind a controlled two-page browser and bounded native tray. No media collection or Quick Session storage exists.

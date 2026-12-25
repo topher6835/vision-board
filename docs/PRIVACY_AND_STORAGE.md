@@ -16,13 +16,16 @@ Clearing deletes app-managed session data. It is not a promise of forensic secur
 
 The M1.1 controlled browser uses a dedicated persistent Chromium profile, isolated from the user's normal browsers, trusted UI state, and Quick Session files. Site cookies, logins, and storage may persist across Vision Board restarts. Never import cookies from the user's normal browser.
 
-## Saved galleries (future)
+## Saved boards (planned)
 
-Saved galleries should be user-owned, movable, renameable, manually deletable, and reopenable without an internal permanent catalog. They may eventually contain a manifest and, as applicable, thumbnails and media. The physical representation and extension remain open; a directory bundle, archive, or another representation is future work. They can live on external disks or in hidden/encrypted locations. Avoid OS Recent Documents integration and hidden recent-gallery history by default. Metadata should be versionable and internal references portable/relative where applicable.
+Saved boards are portable, user-owned and independent of the recoverable Quick Session. Users should be able to move, rename, reopen or delete them without a hidden permanent catalog. Avoid OS Recent Documents integration and hidden recent-board history by default. Clearing a session must leave saved boards and original local files untouched.
 
-- **References Only:** URLs, source page, metadata, and order; compact, may require internet access.
-- **Include Media for Offline Viewing:** copy media when appropriate and possible, retaining source/provenance. Unsupported items may remain references.
-- **Hybrid:** a package may contain both local media and references.
+Both modes preserve frame positions, sizes, crop and in-frame zoom and pan. Retain provenance where available. Explain that saved URLs can contain sensitive information and that loading them contacts remote sites. Never include browser credentials.
+
+- **References only** — Save original image links and layout. Remote content can change, expire or require access. If a local-only image lacks a remote link, explain the limitation and offer inclusion before saving. The policy for external local references remains open.
+- **Include images** — Save copies of selected local originals and downloaded images within the portable board using relative internal references. Use included copies offline. Report any missing copies before claiming offline availability.
+
+Per-image hybrid saving is a possible extension. Neither recovery nor a saved board may depend on the browser cache for offline copies.
 
 The package format is future work; it is not implemented here.
 
@@ -32,6 +35,6 @@ Encrypted/protected packages are only a future possibility. No encryption or sec
 
 ## Prototype and privacy checks
 
-M2–M3 may keep the collection in memory before recovery ships. In that case do not write a session manifest or app-managed media cache, and disclose loss on quit or crash. Chromium can still retain website data. A disposable collection does not promise a trace-free browser.
+M2–M5 may keep the collection and layout in memory before recovery ships. In that case do not write a session manifest or app-managed media cache, and disclose loss on quit or crash. Chromium can still retain website data. A disposable collection does not promise a trace-free browser.
 
 Use non-sensitive fixtures during development. Keep media, full URLs, credentials and tokens out of diagnostic logs and crash reports. Leave telemetry off. Before personal use, review thumbnail locations, OS previews, clipboard behavior and background page activity. Ensure pending work cannot recreate cleared files. A combined disposable browsing mode remains an open product choice.

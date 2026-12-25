@@ -29,11 +29,13 @@ Before general browsing, independently check the following.
 ## Collection and recovery
 
 - M2–M3 — Add images from two pages. Check thumbnail feedback, provenance, unavailable images, fullscreen navigation, removal and clear. A failed or late capture must not resurrect a cleared item. Verify the stated retention behavior on quit.
-- M4 — Test keep, cancel, clear, normal restart, forced interruption, corrupt manifest, missing session folder, failed deletion and a second launch. Check that completed media remains consistent, failures are visible and cleared items stay gone. Confirm clearing the collection leaves browser state separate. Test authentication against a live backend before adding protected data.
+- M4–M5 — Place a linked image and a local image. Move and resize one frame without changing the other. Zoom in and out and pan within a fixed frame. Switch views and verify framing and original files remain intact.
+- M6 — Restore the layout as well as the collection. Test keep, cancel, clear, normal restart, forced interruption, corrupt manifest, missing session folder, failed deletion and a second launch. Verify saved boards, originals and browser state survive clearing. Test authentication against a live backend before adding protected data.
+- M7 — Save a linked board, reopen it online and verify framing. Make one test URL unavailable and verify its frame remains. Try a local-only image in link mode and check the warning. Save with images, clear the session, move the board and reopen offline without access to the originals. Compare layout and crops. Simulate a failed download and verify the app reports incomplete offline coverage.
 
 ## Usability trial
 
-At M3, try collecting 20 public images across several pages, reviewing them together and removing unwanted items. Repeat with ordinary tabs. Note missed captures, delays, excess clicks and which workflow you would use again. At M5 repeat with recovery and clear, then record the most important improvement in [Status](STATUS.md).
+At M3, compare collecting and reviewing 20 public images across pages with using ordinary tabs. At M8, build a composition from a selection, adjust framing and reopen both save variants. Include a local image in the offline trial. Record lost work, unexpected changes, extra steps and the most important improvement in [Status](STATUS.md).
 
 ## Change review
 

@@ -1,6 +1,8 @@
 # Vision Board
 
-Vision Board is a private, local-first desktop app for collecting media into a temporary viewing session. The macOS M1.1 proof combines an isolated two-page browser fixture, a native overlay tray and a Gallery placeholder. General browsing, media capture, Quick Session recovery and saved galleries remain unavailable.
+Vision Board is a private, local-first desktop project for arranging images on a freeform board. The goal is to collect images, move and resize their frames, crop and zoom within each frame, then save the layout with original links or included images for offline use.
+
+The macOS M1.1 proof combines an isolated two-page browser fixture, a native overlay tray and a Gallery placeholder. General browsing, collection, board editing, recovery and saving remain planned.
 
 Vision Board targets macOS and Windows from one shared codebase. macOS is the primary development and validation platform; Windows is not yet tested or fully supported. Future builds may produce separate platform artifacts. Application-data paths will come from platform APIs rather than hardcoded OS paths.
 

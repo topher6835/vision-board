@@ -2,16 +2,19 @@
 
 ## Thesis
 
-Vision Board tests whether collecting scattered images and videos into a temporary gallery makes browsing and deciding what to keep feel better than managing many tabs or downloading everything first.
+The freeform image board is the primary experience. Users can compose a layout from images found across websites and local files, then reopen it with the same framing. The browser helps find images. Gallery helps manage and select them.
 
 ## Workflow
 
-**Browse → Collect → View → Decide.** It is viewing-first and session-first, not primarily a downloader, permanent library, or general-purpose browser. The target user finds media across websites, adds individual items to one active Quick Session, views them together, then clears the session or saves references/media.
+**Browse → Collect → Arrange → View → Save or Clear**
+
+Collect a linked image or choose a local image. Place it on the board, move and resize its frame, and crop by adjusting the image inside the frame. Save the composition with original links or include local copies. A user can also work temporarily and clear the session.
 
 ## Concepts
 
 - **Quick Session (planned):** one active, intentionally temporary collection. It is intended to survive crashes and restarts until explicitly cleared; this is not implemented in the scaffold.
-- **Saved gallery (future):** a portable collection owned and managed by the user. It should be movable, renameable, manually deletable, and reopenable without a hidden permanent catalog by default. It may eventually hold references, included media, or a mix. Its physical format and extension are open.
+- **Board (planned)** — A freeform arrangement of image frames. The layout belongs to the active session and survives recovery once implemented.
+- **Saved board (planned)** — A portable, user-owned snapshot of a composition and its image sources. Reopening it should work independently of the original Quick Session. See [storage choices](PRIVACY_AND_STORAGE.md#saved-boards-planned).
 
 ## Platform direction
 
@@ -19,14 +22,14 @@ Vision Board targets macOS and Windows from one shared codebase. Core domain and
 
 ## Implementation status
 
-M1.1 runs a controlled browser fixture in an isolated profile alongside the native tray and Gallery placeholder. Java exposes a token-gated health endpoint. General browsing, capture, Quick Session persistence and saved galleries remain planned.
+M1.1 runs a controlled browser fixture in an isolated profile alongside the native tray and Gallery placeholder. Java exposes a token-gated health endpoint. General browsing, image collection, Board, Viewer, recovery and saving are planned.
 
 ## Future directions
 
-The initial capture slice targets ordinary HTML images. Later possibilities include video, other capture sources, package persistence, and a visual board. These are future directions, not implemented features or commitments to a schedule. The app is not designed to bypass DRM, encryption, paywalls, or technical access controls.
+The initial capture slice targets ordinary HTML images. Video and additional capture methods can wait until the board workflow is proven. The app must respect access controls, including DRM and paywalls.
 
 ## What makes the prototype useful
 
-Collecting an image should require no naming, folder choice or decision about permanent storage. Show feedback immediately, keep browsing uninterrupted and let the user decide after seeing the collection. Judge the prototype against the same task using ordinary browser tabs.
+Collecting a web image should require no naming, folder choice or decision about permanent storage. Show feedback immediately and keep browsing uninterrupted. Judge the complete workflow by how easily a user can compose a board and return to it later.
 
 Future options include drag and drop or paste from another browser, source-only references, mixed image and video viewing, selected exports and optional local analysis. Keep ordinary browser credentials separate. These ideas can wait until the image workflow earns repeat use.

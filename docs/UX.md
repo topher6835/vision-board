@@ -9,16 +9,25 @@ There is no traditional permanent sidebar. A collapsible utility tray is intende
 ## Canvas modes
 
 - **Browse:** isolated integrated browser.
-- **Gallery:** collected session as a visual grid.
+- **Gallery:** review the collected images and select images for placement.
+- **Board:** arrange and frame images on the primary freeform canvas.
 - **Viewer:** focus on an individual item.
 
 The canvas stays visually dominant. The contextual tray may eventually show the active session, controls, thumbnail board, options, filters/sorting, and source/media information.
 
+## Board interactions (planned)
+
+Moving a frame changes its position on the board. Resizing changes its displayed width and height. Within a fixed frame, zoom in to show a detail, zoom out to show more of the image, and pan to choose the visible region. The frame clips the result. Reframing never overwrites the original.
+
+For example, place a landscape photo in a square frame. Zoom in on a tree and move it to the left edge. Moving the frame across the board should keep that same crop. Returning from Browse or reopening the saved board should retain the composition.
+
+If a source becomes unavailable, keep its frame in place and show which image is missing. The exact gestures, stacking controls and whole-board zoom remain open.
+
 ## Session decisions
 
-After gathering, users view first, then decide whether to clear, save references, or save media. When quitting with an active session, the future prompt offers **Keep Session & Quit**, **Clear Session & Quit**, and **Cancel**. Clear Session concerns Quick Session files; Clear Browsing Data is a separate future action for the isolated browser profile and may sign the user out. Keep storage/database terminology out of ordinary user flows where possible.
+Save Board should explain the difference between links that depend on available sources and copies that work offline. The planned quit choices are **Keep Session & Quit**, **Clear Session & Quit**, and **Cancel**. Keeping the active session supports recovery. Saving a board creates a separate user-owned copy. Clear Browsing Data is independent and may sign the user out.
 
-The proof switches between controlled Browse and a Gallery placeholder. Session decisions and Viewer are future work.
+The current proof switches between controlled Browse and a Gallery placeholder. Board, session decisions and Viewer are future work.
 
 ## First prototype
 
