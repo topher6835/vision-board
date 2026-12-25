@@ -12,9 +12,9 @@ Clearing deletes app-managed session data. It is not a promise of forensic secur
 
 **Clear Session** removes Quick Session manifest, media, and thumbnails. **Clear Browsing Data** clears the separate Vision Board Chromium profile and may remove cookies, site storage, and cache, signing the user out. Clearing the Quick Session does not clear browser traces. The complete browsing-data UI is future work. Do not maintain an application browsing-history database.
 
-## Integrated browser profile (planned)
+## Integrated browser profile
 
-The future integrated browser uses a dedicated persistent Chromium profile, isolated from the user's normal browsers, trusted UI state, and Quick Session files. Site cookies, logins, and storage may persist across Vision Board restarts. Never import cookies from the user's normal browser.
+The M1.1 controlled browser uses a dedicated persistent Chromium profile, isolated from the user's normal browsers, trusted UI state, and Quick Session files. Site cookies, logins, and storage may persist across Vision Board restarts. Never import cookies from the user's normal browser.
 
 ## Saved galleries (future)
 

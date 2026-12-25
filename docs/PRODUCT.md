@@ -19,7 +19,7 @@ Vision Board targets macOS and Windows from one shared codebase. Core domain and
 
 ## Implementation status
 
-The current scaffold has a placeholder React screen and token-gated Spring Boot health endpoint. Integrated browsing, isolated browser profiles, capture, Quick Session persistence, and saved galleries are planned and not implemented.
+M1.1 runs a controlled browser fixture in an isolated profile alongside the native tray and Gallery placeholder. Java exposes a token-gated health endpoint. General browsing, capture, Quick Session persistence and saved galleries remain planned.
 
 ## Future directions
 

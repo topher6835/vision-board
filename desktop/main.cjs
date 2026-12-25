@@ -1,7 +1,13 @@
-const { app, BrowserWindow, dialog } = require('electron');
+const { app, BrowserWindow, dialog, protocol } = require('electron');
 const { spawn } = require('node:child_process');
 const crypto = require('node:crypto');
 const path = require('node:path');
+
+const { configureProfiles, mountShell } = require('./shell.cjs');
+protocol.registerSchemesAsPrivileged([
+  { scheme: 'board-test', privileges: { standard: true, secure: true } }
+]);
+let browserProfile;
 
 const STARTUP_TIMEOUT_MS = 30_000;
 const token = crypto.randomBytes(32).toString('hex');
@@ -67,8 +73,11 @@ function createMainWindow() {
     const window = new BrowserWindow({
       width: 1100,
       height: 760,
+      minWidth: 640,
+      minHeight: 480,
+      show: false,
+      backgroundColor: '#101113',
       webPreferences: {
-        preload: path.join(__dirname, 'preload.cjs'),
         contextIsolation: true,
         sandbox: true,
         nodeIntegration: false
@@ -79,10 +88,11 @@ function createMainWindow() {
       if (mainWindow === window) mainWindow = undefined;
     });
     try {
-      if (!app.isPackaged) await window.loadURL('http://127.0.0.1:5173');
-      else await window.loadFile(path.join(__dirname, 'dist/index.html'));
+      browserProfile ??= configureProfiles();
+      await mountShell(window, browserProfile);
       return window;
     } catch (error) {
+      if (window.isDestroyed()) return;
       window.destroy();
       throw error;
     }

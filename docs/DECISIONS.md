@@ -41,7 +41,7 @@ Keep the existing trusted BrowserWindow as the starting point. Before building t
 - Development starts the Java backend as an Electron-managed Maven child process.
 - The current development scaffold uses fixed loopback port 8765 with a fresh random token per Electron launch; it may remain through browser-shell work. Before persistence, Java should bind a dynamic loopback port; the readiness protocol is open.
 - The current `/api/**` filter requires the token on those paths. Harden authentication to all backend HTTP requests and verify path handling through a real server before protected data endpoints are added. This is preventative hardening, not a claim of a known exploitable bypass.
-- The scaffold does not implement integrated browsing, capture, or Quick Session persistence. macOS is the primary validation platform; Windows has not yet been validated.
+- M1.1 restricts browsing to a controlled fixture. Capture and Quick Session persistence remain unimplemented. macOS is the primary validation platform; Windows has not yet been validated.
 - Production backend packaging, installer design, and persistent manifest format are not decided here.
 
 ## Future Quick Session requirements (decided direction, not implemented)

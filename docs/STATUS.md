@@ -1,13 +1,14 @@
 # Current checkpoint
 
-**Next task — M1 native browser and tray proof on macOS.** Use controlled test pages to verify the bounded tray, input routing, view lifecycle and browser isolation in [Testing](TESTING.md#browser-and-tray). Record the result before building navigation controls. Leave capture and persistence out of this task.
+**M1.1 passed the controlled macOS proof.** Independent diff review found no publication blockers. M1 remains open. Next, scope M1.2 navigation controls and verify HTTP(S) isolation before enabling general browsing.
 
-## What exists
+## Current evidence
 
-- M0 has a placeholder React window and an Electron-managed Java health endpoint. No integrated browsing, collection, gallery, recovery or saved galleries exist.
-- M0.1 adds the [roadmap](MVP.md), [handoff](WORKFLOW.md), test procedures and a development launcher that waits for Vite to bind the expected port.
-- Launcher syntax and simulated startup, occupied-port failure, exit and signal handling passed during M0.1 review. Offline npm dry runs checked lockfile resolution only. Full dependency installation, frontend build and backend tests were not run for this update.
-- The scaffold includes MockMvc tests for health authentication. They do not exercise a live HTTP server. Native startup, occupied-port and shutdown checks still need confirmation on macOS. Run them at the start of M1. Windows is unverified.
+- The trusted Gallery placeholder sits behind a controlled two-page browser and bounded native tray. No media collection or Quick Session storage exists.
+- The owner previously reported M0.1 typecheck, build, startup, normal shutdown, listener cleanup and a clean npm audit.
+- M1.1 on macOS with Electron 44.12.2 passed typecheck, build, CommonJS syntax, three Node policy tests and two Maven tests. Maven required running outside the sandbox. Occupied port 5173 stopped startup. Development startup and Ctrl+C cleanup passed. The current npm audit reports one moderate advisory for semver 7.8.5 via @electron/get. Dependencies are unchanged.
+- A temporary Electron harness exercised separate persistent browser state, controlled navigation, minimum bounds, four Gallery round trips retaining text and scroll, F6 focus, child disposal, simulated activation and programmatic quit. It observed denial of unauthorized navigation, a dummy external protocol, popups, notification permission, download, invalid IPC action and backend requests. The fixture lacked Node and tray globals.
+- The owner reported passing the [macOS manual checks](TESTING.md#browser-and-tray) for tray and browser clicks, Gallery round trips retaining page, text and scroll, minimum and maximized layouts, Dock reopening, Cmd+Q and cleanup of ports 5173 and 8765. F6 was exercised by the harness only. Windows remains unverified.
 
 ## Outstanding risks
 

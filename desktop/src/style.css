@@ -1,3 +1,8 @@
 @import "tailwindcss";
 
 html, body, #root { min-height: 100%; margin: 0; }
+
+button { display: grid; place-items: center; min-width: 35px; height: 36px; border-radius: 8px; cursor: pointer; }
+button:hover { background: #ffffff18; }
+button:focus-visible { outline: 2px solid #a5caff; }
+svg { width: 20px; stroke: currentColor; fill: none; stroke-width: 1.5; }

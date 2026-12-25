@@ -1,1 +1,5 @@
-// Intentionally expose no privileged APIs to the renderer at scaffold stage.
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('board', {
+  command: action => ipcRenderer.invoke('board:command', action)
+});
