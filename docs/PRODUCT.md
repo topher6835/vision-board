@@ -22,7 +22,7 @@ Vision Board targets macOS and Windows from one shared codebase. Core domain and
 
 ## Implementation status
 
-M1.1 runs a controlled browser fixture in an isolated profile alongside the native tray and Gallery placeholder. Java exposes a token-gated health endpoint. General browsing, image collection, Board, Viewer, recovery and saving are planned.
+M1.2 supports single-page web browsing in an isolated profile alongside the native tray and Gallery placeholder. Java exposes a token-gated health endpoint. Collection, Board, Viewer, recovery and saving are planned.
 
 ## Future directions
 

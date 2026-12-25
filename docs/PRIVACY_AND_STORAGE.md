@@ -14,7 +14,7 @@ Clearing deletes app-managed session data. It is not a promise of forensic secur
 
 ## Integrated browser profile
 
-The M1.1 controlled browser uses a dedicated persistent Chromium profile, isolated from the user's normal browsers, trusted UI state, and Quick Session files. Site cookies, logins, and storage may persist across Vision Board restarts. Never import cookies from the user's normal browser.
+The integrated browser uses a dedicated persistent Chromium profile isolated from normal browsers, trusted UI state and Quick Session files. Cookies, logins and site storage may persist. Never import cookies from normal browsers.
 
 ## Saved boards (planned)
 

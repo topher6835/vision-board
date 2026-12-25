@@ -6,3 +6,4 @@ button { display: grid; place-items: center; min-width: 35px; height: 36px; bord
 button:hover { background: #ffffff18; }
 button:focus-visible { outline: 2px solid #a5caff; }
 svg { width: 20px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+button:disabled { color: #777; cursor: default; background: transparent; }

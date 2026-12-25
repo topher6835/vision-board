@@ -1,13 +1,18 @@
-const { app, BrowserWindow, dialog, protocol } = require('electron');
+const { app, BrowserWindow, dialog } = require('electron');
 const { spawn } = require('node:child_process');
 const crypto = require('node:crypto');
 const path = require('node:path');
 
 const { configureProfiles, mountShell } = require('./shell.cjs');
-protocol.registerSchemesAsPrivileged([
-  { scheme: 'board-test', privileges: { standard: true, secure: true } }
-]);
 let browserProfile;
+
+// Electron emits a Node warning with the entire address even for caught load failures.
+process.prependListener('warning', warning => {
+  if (warning.name === 'electron' && warning.message.startsWith('Failed to load URL:')) {
+    warning.message = 'Page load failed (address omitted).';
+    warning.stack = warning.message;
+  }
+});
 
 const STARTUP_TIMEOUT_MS = 30_000;
 const token = crypto.randomBytes(32).toString('hex');
@@ -78,6 +83,7 @@ function createMainWindow() {
       show: false,
       backgroundColor: '#101113',
       webPreferences: {
+        preload: path.join(__dirname, 'preload.cjs'),
         contextIsolation: true,
         sandbox: true,
         nodeIntegration: false

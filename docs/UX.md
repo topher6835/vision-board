@@ -27,7 +27,7 @@ If a source becomes unavailable, keep its frame in place and show which image is
 
 Save Board should explain the difference between links that depend on available sources and copies that work offline. The planned quit choices are **Keep Session & Quit**, **Clear Session & Quit**, and **Cancel**. Keeping the active session supports recovery. Saving a board creates a separate user-owned copy. Clear Browsing Data is independent and may sign the user out.
 
-The current proof switches between controlled Browse and a Gallery placeholder. Board, session decisions and Viewer are future work.
+Browse starts locally with a focused address field. The toolbar shows the current URL and provides Back, Forward and Reload. Gallery remains a placeholder. Board, session decisions and Viewer are future work.
 
 ## First prototype
 

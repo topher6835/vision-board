@@ -20,13 +20,13 @@ The current development scaffold uses fixed loopback port `8765`; it may remain 
 
 ## Security boundaries
 
-All three renderers use context isolation and sandboxing with Node integration disabled. Only the trusted tray has a preload. Its command handler is scoped to its WebContents and checks sender, top frame, exact URL and the one allowed argument. Trusted documents have a nonce-based CSP and each view restricts frame navigation and redirects. Both sessions deny permissions and downloads. All views deny new windows.
+All three renderers use context isolation and sandboxing with Node integration disabled. Only the trusted toolbar and tray have a preload. Each command handler is scoped to its WebContents and checks sender, top frame, exact URL, action and arguments. Trusted documents use a nonce-based CSP. Both sessions deny permissions and downloads. All views deny new windows.
 
-The persistent browser partition alone serves two exact `board-test` URLs from a fixed fixture file. Its request allowlist excludes the trusted UI, backend and external network. The page has no privileged preload or backend credentials. Before general browsing, revisit the request and navigation policies and revalidate backend isolation with real HTTP(S) origins. Do not simply remove the allowlist.
+The persistent browser partition checks requests, frame navigations and redirects against the same HTTP(S) address policy used for address entry. Only HTTP port 80 and HTTPS port 443 are allowed. Direct requests and redirects to Vite (5173) or Java (8765) are rejected regardless of hostname. A permitted hostname may still resolve to a private or loopback server on a standard web port. Reject embedded credentials, literal IPs, single-label hosts and common local suffixes. This check does not resolve DNS or guarantee public IP destinations. Revisit the port boundary if application endpoints change. The browser receives no preload or backend credentials. Avoid sensitive sites during development.
 
-## Native browser composition (M1.1 candidate)
+## Native browser composition (M1.2)
 
-The trusted BrowserWindow renders Gallery. In `desktop/shell.cjs`, main adds the full-canvas browser WebContentsView first and the bounded trusted tray WebContentsView last. Resizing recomputes both rectangles. The 48 or 360 DIP tray covers only its own input area. Gallery hides the browser to retain page state. A hidden page may still run. F6 switches focus in Browse, and returning to Browse or collapsing its tray focuses the page.
+The trusted BrowserWindow renders the navigation bar, start and error screens and Gallery. Electron main uses Chromium navigation history and sends current state to the toolbar. The page starts below the 56 DIP toolbar and beside the 48 DIP rail. Expanding to 360 DIP overlays the page without resizing it. Gallery hides the browser to retain page state. A hidden page may still run. F6 switches focus in Browse.
 
 Closing a window closes both child WebContents. Session policy stays registered across macOS window reopens. The owner confirmed correct pointer routing with the tray expanded and collapsed on macOS. Keep BaseWindow as a fallback only if a concrete limitation emerges.
 

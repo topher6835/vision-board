@@ -2,7 +2,7 @@
 
 Vision Board is a private, local-first desktop project for arranging images on a freeform board. The goal is to collect images, move and resize their frames, crop and zoom within each frame, then save the layout with original links or included images for offline use.
 
-The macOS M1.1 proof combines an isolated two-page browser fixture, a native overlay tray and a Gallery placeholder. General browsing, collection, board editing, recovery and saving remain planned.
+M1.2 adds single-page HTTP(S) browsing, Back, Forward and Reload alongside the overlay tray and Gallery placeholder. Collection, board editing, recovery and saving remain planned.
 
 Vision Board targets macOS and Windows from one shared codebase. macOS is the primary development and validation platform; Windows is not yet tested or fully supported. Future builds may produce separate platform artifacts. Application-data paths will come from platform APIs rather than hardcoded OS paths.
 
@@ -53,6 +53,8 @@ Expect no output for either port.
 
 ## Status
 
-Use the top left button to toggle the tray and the second to switch between Browse and Gallery. F6 moves focus between the page and tray in Browse. Use sample text only. The isolated Chromium profile can retain site data across launches.
+Start with a non-sensitive site such as `example.com`. Enter a domain or HTTP(S) address and press Return. Bare domains use HTTPS. Cmd+L (Ctrl+L on Windows) selects the address. The top left button toggles the tray and the second switches between Browse and Gallery. F6 switches focus in Browse.
 
-Run `node --test desktop/policy.test.cjs` for the policy checks. See [manual acceptance](docs/TESTING.md#browser-and-tray) and [current evidence](docs/STATUS.md) before enabling general browsing.
+Use non-sensitive pages only. The isolated profile can retain cookies and site data after quitting. There is no browsing-data clearing UI yet. IP literals, nonstandard ports, popups, downloads and permission requests are blocked. Some sites may not work.
+
+Run `node --test desktop/policy.test.cjs` for policy checks. See [manual acceptance](docs/TESTING.md#browser-and-tray) and [current evidence](docs/STATUS.md).

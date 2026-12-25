@@ -41,7 +41,7 @@ Keep the existing trusted BrowserWindow as the starting point. Before building t
 - Development starts the Java backend as an Electron-managed Maven child process.
 - The current development scaffold uses fixed loopback port 8765 with a fresh random token per Electron launch; it may remain through browser-shell work. Before persistence, Java should bind a dynamic loopback port; the readiness protocol is open.
 - The current `/api/**` filter requires the token on those paths. Harden authentication to all backend HTTP requests and verify path handling through a real server before protected data endpoints are added. This is preventative hardening, not a claim of a known exploitable bypass.
-- M1.1 restricts browsing to a controlled fixture. Capture and Quick Session persistence remain unimplemented. macOS is the primary validation platform; Windows has not yet been validated.
+- M1.1 used a controlled fixture. M1.2 introduces single-page navigation. Capture and Quick Session persistence remain unimplemented.
 - Production backend packaging, installer design, and persistent manifest format are not decided here.
 
 ## Future Quick Session requirements (decided direction, not implemented)
@@ -67,3 +67,7 @@ Prove native composition and isolation within M1 before enabling general browsin
 This supersedes the earlier gallery-first scope and deferral of the visual board. Browse and Gallery support collecting and selecting images. Board is the main workspace. Frames move and resize independently of non-destructive cropping, panning and zooming within them.
 
 Support original links and local images. Preserve the composition in both link-based saves and portable saves with included image copies. Keep Quick Session recovery separate from explicit saves. The [roadmap](MVP.md) places the interactive prototype before recovery. No rendering library, package format or hybrid mode has been chosen.
+
+## 2026-12-25 — Keep navigation in the trusted window
+
+Reserve a toolbar and collapsed rail outside the website for M1.2. An expanded tray overlays the page. Keep navigation state in Electron using Chromium history. Limit the browser to HTTP(S) on default ports to exclude the current app endpoints. See [security boundaries](ARCHITECTURE.md#security-boundaries) for limits.
